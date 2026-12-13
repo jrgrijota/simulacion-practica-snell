@@ -302,7 +302,7 @@
     var qp = P(b.x0 + 62 + 21, yc + 13, 50.3);
     txt(gg, qp[0], qp[1], '12 V ~ 50 W', { 'font-size': 7, 'font-weight': 800, 'text-anchor': 'middle', fill: '#262b2f' });
     qp = P(b.x0 + 62 + 21, yc + 2, 50.3);
-    txt(gg, qp[0], qp[1], 'HALÓGENA', { 'font-size': 6, 'font-weight': 700, 'text-anchor': 'middle', fill: '#4b5359', 'letter-spacing': .6 });
+    txt(gg, qp[0], qp[1], i18n.t('HALÓGENA'), { 'font-size': 6, 'font-weight': 700, 'text-anchor': 'middle', fill: '#4b5359', 'letter-spacing': .6 });
     // interruptor basculante con piloto
     var sw = { x0: b.x0 + 14, x1: b.x0 + 34, y0: yc - 48, y1: yc - 30, z0: 48, z1: 53 };
     caja(gg, sw, { frente: '#15181b', tapa: '#2b3035', lado: '#0e1012', bisel: false });
@@ -527,7 +527,7 @@
     if (osc) { var gl = forma.cloneNode(true); gl.setAttribute('filter', 'url(#oBlur8)'); gl.setAttribute('opacity', .55); im.appendChild(gl); }
     el('rect', { x: .5, y: .5, width: W - 1, height: H - 1, rx: 10, fill: 'none', stroke: '#55616b', 'stroke-width': 1.2 }, gg);
     el('rect', { x: 0, y: 0, width: W, height: 28, fill: osc ? 'rgba(20,24,28,.88)' : 'rgba(255,255,255,.9)', 'clip-path': 'url(#' + id + ')' }, gg);
-    txt(gg, 12, 19, o.titulo || 'LA PANTALLA, DE FRENTE', { 'font-size': 13.5, 'font-weight': 700, 'letter-spacing': .8, fill: osc ? '#f1f5f8' : '#14202b' });
+    txt(gg, 12, 19, o.titulo || i18n.t('LA PANTALLA, DE FRENTE'), { 'font-size': 13.5, 'font-weight': 700, 'letter-spacing': .8, fill: osc ? '#f1f5f8' : '#14202b' });
     return gg;
   };
   O.miniR = function (p, x, y, osc) {
@@ -540,7 +540,7 @@
   // ───────── Lupa sobre el cursor de un jinete ─────────
   O.lupaIndice = function (p, o) {
     var z = o.z || 6, pxm = S * c * z, mm0 = o.mm;
-    return K.lupa(p, { x: o.x, y: o.y, r: o.r, titulo: o.titulo || 'VISTA AMPLIADA ×' + z, fondo: '#cfd6db', contenido: function (cg, R) {
+    return K.lupa(p, { x: o.x, y: o.y, r: o.r, titulo: o.titulo || i18n.t('VISTA AMPLIADA ×') + z, fondo: '#cfd6db', contenido: function (cg, R) {
       var top = -R * .62, bot = R * .5;
       el('rect', { x: -R, y: top - 30, width: 2 * R, height: 30, fill: 'url(#aFrente)' }, cg);
       el('rect', { x: -R, y: top, width: 2 * R, height: bot - top, fill: 'url(#cinta)' }, cg);

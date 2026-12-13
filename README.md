@@ -5,8 +5,9 @@ atraviesa un semicilindro de metacrilato colocado sobre un **disco óptico** gra
 Girando el disco, el alumno mide los ángulos de incidencia y de refracción, descubre qué se mantiene constante,
 encuentra el ángulo límite y calcula el índice de refracción por dos caminos.
 
-Forma parte de la gama **Prácticas de laboratorio** de [simulaciencia.es](https://simulaciencia.es). De momento solo
-está en español.
+Forma parte de la gama **Prácticas de laboratorio** de [simulaciencia.es](https://simulaciencia.es). Está en español,
+inglés (`?lang=en`), catalán (`?lang=ca`), euskera (`?lang=eu`) y gallego (`?lang=gl`): los textos están en
+`js/i18n-{en,ca,eu,gl}.js`, con el texto español como clave (ver `js/i18n.js`).
 
 ## Lo que deja ver y en la pizarra no se ve
 

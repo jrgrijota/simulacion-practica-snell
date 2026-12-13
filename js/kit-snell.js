@@ -123,7 +123,7 @@
     // centro
     el('circle', { cx: 0, cy: 0, r: 1.2, fill: tinta }, gr);
     // rótulo del fabricante genérico
-    txt(gr, 0, 72, 'DISCO ÓPTICO · Ø 260 mm', { 'font-size': 4.2, 'letter-spacing': .8, fill: '#6b737a', 'text-anchor': 'middle' });
+    txt(gr, 0, 72, i18n.t('DISCO ÓPTICO · Ø 260 mm'), { 'font-size': 4.2, 'letter-spacing': .8, fill: '#6b737a', 'text-anchor': 'middle' });
     return gr;
   };
 
@@ -266,7 +266,7 @@
     poly(gg, [e1, e2, e3, e4], { fill: '#f2c400' });
     poly(gg, [e1, e2, e3, e4], { fill: '#000', opacity: .18, transform: 'translate(0,' + 6 + ')', 'clip-path': '' });
     var tc = P(x0 + 41, y + 1, z + 2); txt(gg, f(tc[0]), f(tc[1] + 1), '⚠', { 'font-size': 9, fill: '#111', 'text-anchor': 'middle' });
-    var tt = P(x0 + 56, y + 3, z + 2); txt(gg, f(tt[0]), f(tt[1] - 1), 'CLASE 2', { 'font-size': 4.6, 'font-weight': 800, fill: '#111', 'text-anchor': 'middle' });
+    var tt = P(x0 + 56, y + 3, z + 2); txt(gg, f(tt[0]), f(tt[1] - 1), i18n.t('CLASE 2'), { 'font-size': 4.6, 'font-weight': 800, fill: '#111', 'text-anchor': 'middle' });
     var t2 = P(x0 + 56, y - 3, z + 2); txt(gg, f(t2[0]), f(t2[1] + 2), '650 nm', { 'font-size': 4.6, 'font-weight': 600, fill: '#111', 'text-anchor': 'middle' });
     // cable trasero hasta la caja de pilas
     var c0 = P(x0 - 1, y, z), c1 = P(x0 - 40, y - 60, z + 30), c2 = P(0, 10, 90), c3 = P(40, 14, 92);
@@ -330,7 +330,7 @@
     // etiqueta de papel pegada al frente
     var lb = P(x0 + 14, 8, z1 + .3);
     el('rect', { x: f(lb[0] - 11), y: f(lb[1] - 8), width: 52, height: 14, rx: 1.5, fill: '#f6f2e6', stroke: '#bdb39b', 'stroke-width': .6 }, gg);
-    txt(gg, f(lb[0] - 7), f(lb[1] + 2.5), o.rotulo || 'SEMICILINDROS', { 'font-size': 6.6, 'font-weight': 700, 'letter-spacing': .5, fill: '#3b3326' });
+    txt(gg, f(lb[0] - 7), f(lb[1] + 2.5), o.rotulo || i18n.t('SEMICILINDROS'), { 'font-size': 6.6, 'font-weight': 700, 'letter-spacing': .5, fill: '#3b3326' });
     return out;
   };
 })();
