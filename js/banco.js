@@ -120,7 +120,7 @@ function renderTaco() {
     });
     Object.keys(capa.enTaco).forEach(id => {
         const g = capa.enTaco[id], p = piezaDe(id);
-        interactivo(g, i18n.t('{p} en el taco. Intro: ponerla en el disco.', { p: T(p.nombre) }));
+        interactivo(g, i18n.t('{p} en el taco. Intro: ponerla en el disco.', { p: nombrePieza(p) }));
         const c = O.P(SN.TCX[id], 40, 22);
         K.el('ellipse', { class: 'foco', cx: c[0], cy: c[1], rx: 92, ry: 56, fill: 'none', stroke: '#0078aa', 'stroke-width': 3, 'stroke-dasharray': '7 4' }, g);
         g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { ponerPieza(id); e.preventDefault(); } };

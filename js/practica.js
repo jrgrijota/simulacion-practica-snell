@@ -116,7 +116,7 @@ function ponerPieza(id) {
     E.enDisco = id; E.vuelta = false; E.cogida = null;
     if (id === 'A' && E.nivel === 'guiada') CU.tocado.colocada = true;
     notarTotal();
-    anunciar(i18n.t('{p} colocada en el disco: cara plana sobre la línea 90-90.', { p: i18n.t(piezaDe(id).nombre) }));
+    anunciar(i18n.t('{p} colocada en el disco: cara plana sobre la línea 90-90.', { p: nombrePieza(piezaDe(id)) }));
     if (guiada()) actualizarInterfaz();
 }
 function darVuelta() {
@@ -143,7 +143,7 @@ function describirInstrumentos() {
     const T = (s, v) => i18n.t(s, v), tr = haces(), p = E.enDisco ? piezaDe(E.enDisco) : null;
     const lee = a => { const k = angN(a - E.th); const m = Math.abs(k) <= 90 ? Math.abs(k) : 180 - Math.abs(k); return i18n.num(Math.round(m * 2) / 2, 1); };
     const out = [T('El disco está a {a}°.', { a: i18n.num(Math.abs(E.th), 1) })];
-    out.push(p ? T('En el disco: {p}, {c}.', { p: T(p.nombre), c: T(E.vuelta ? 'la luz entra por la cara curva' : 'la luz entra por la cara plana') }) : T('No hay ninguna pieza en el disco.'));
+    out.push(p ? T('En el disco: {p}, {c}.', { p: nombrePieza(p), c: T(E.vuelta ? 'la luz entra por la cara curva' : 'la luz entra por la cara plana') }) : T('No hay ninguna pieza en el disco.'));
     if (!E.laser) out.push(T('El láser está apagado.'));
     else {
         if (tr.ang.sal != null) out.push(T('El rayo que sale toca la escala en {r}°.', { r: lee(tr.ang.sal) }));

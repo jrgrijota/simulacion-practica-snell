@@ -16,4 +16,6 @@ const CLAVE_LIBRE = [
     1.57, 1.58, 1.59, 1.61, 1.62, 1.64, 1.65, 1.67, 1.69, 1.72,
 ];
 const TINTES = [['#d9efef', '#6fa9ad'], ['#dbe9f2', '#6f93ad'], ['#e2efe0', '#7a9e74'], ['#eeeadb', '#a3966a'], ['#e4e4ee', '#8585a8']];
+// Nombre de la pieza en el idioma de la página
+const nombrePieza = p => /^\d+$/.test(p.id) ? i18n.t('Pieza {n}', { n: p.id }) : i18n.t(p.nombre);
 const PIEZAS_LIBRE = CLAVE_LIBRE.map((n, k) => ({ id: String(k + 1), nombre: 'Pieza ' + (k + 1), n, tinte: TINTES[k % 5][0], canto: TINTES[k % 5][1] }));

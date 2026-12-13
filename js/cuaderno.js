@@ -22,6 +22,7 @@ const PASOS = [
 ];
 const PASO7_BACH = ['Representar sen i frente a sen r', 'Los puntos tienen que quedar en una recta que pasa por el origen: su pendiente es n.'];
 const N_PASOS = PASOS.length;
+const SEN = () => i18n.t('sen');      // «sin» en inglés, catalán y euskera
 
 let CU = { tocado: {} };
 function cuadernoNuevo() {
@@ -216,9 +217,9 @@ function dibujarEjes(s, R, grande) {
     for (let v = 0; v <= EJE.xmax + 1e-9; v += EJE.dx) K.txt(s, X(v), R.y0 + fs + 4, i18n.num(v, 1), { 'font-size': fs, 'text-anchor': 'middle', fill: '#3a4855' });
     for (let v = 0; v <= EJE.ymax + 1e-9; v += EJE.dy) K.txt(s, R.x0 - 6, Y(v) + 4, i18n.num(v, 1), { 'font-size': fs, 'text-anchor': 'end', fill: '#3a4855' });
     if (grande) {
-        K.txt(s, (R.x0 + R.x1) / 2, R.h - 6, EJE.xrot, { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 650, fill: '#14202b' });
-        K.txt(s, 20, (R.y0 + R.y1) / 2, EJE.yrot, { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 650, fill: '#14202b', transform: `rotate(-90 20 ${(R.y0 + R.y1) / 2})` });
-    } else K.txt(s, R.x0 + 6, R.y1 + 13, 'sen i', { 'font-size': 12, 'font-weight': 650, fill: '#3a4855' });
+        K.txt(s, (R.x0 + R.x1) / 2, R.h - 6, i18n.t(EJE.xrot), { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 650, fill: '#14202b' });
+        K.txt(s, 20, (R.y0 + R.y1) / 2, i18n.t(EJE.yrot), { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 650, fill: '#14202b', transform: `rotate(-90 20 ${(R.y0 + R.y1) / 2})` });
+    } else K.txt(s, R.x0 + 6, R.y1 + 13, i18n.t('sen i'), { 'font-size': 12, 'font-weight': 650, fill: '#3a4855' });
     return { X, Y };
 }
 function cruz(s, x, y, r, color) { K.el('path', { d: `M${x - r} ${y - r} L${x + r} ${y + r} M${x - r} ${y + r} L${x + r} ${y - r}`, stroke: color || '#14305c', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, s); }
@@ -227,7 +228,7 @@ function dibujarMini(s) {
     const R = { w: 360, h: 124, x0: 34, x1: 348, y0: 104, y1: 6 }, A = dibujarEjes(s, R, false);
     if (CU.rectaOk) { const xm = Math.min(EJE.xmax, EJE.ymax / CU.val.k); K.el('line', { x1: A.X(0), y1: A.Y(0), x2: A.X(xm), y2: A.Y(CU.val.k * xm), stroke: '#005a80', 'stroke-width': 2 }, s); }
     puntos().forEach(p => cruz(s, A.X(p.x), A.Y(p.y), 4));
-    K.txt(s, R.x1 - 4, R.y0 - 6, 'sen r', { 'font-size': 12, 'font-weight': 650, fill: '#3a4855', 'text-anchor': 'end' });
+    K.txt(s, R.x1 - 4, R.y0 - 6, i18n.t('sen r'), { 'font-size': 12, 'font-weight': 650, fill: '#3a4855', 'text-anchor': 'end' });
     s.setAttribute('aria-label', i18n.t('Gráfica de sen i frente a sen r con {n} puntos', { n: puntos().length }));
 }
 let grafG = null;
@@ -328,7 +329,7 @@ function pintarCuaderno(mantenerFoco) {
     const caja = (id, rot) => {
         const ok = !!CU.ok[id], ab = abierto(id, paso), act = ab && primera;
         if (ab) primera = false;
-        return `<input id="dato-${id}" class="caja${ok ? ' hecha' : act ? ' activa' : ''}" type="text" inputmode="decimal" autocomplete="off" aria-label="${esc(T(rot))}" value="${esc(CU.txt[id] || '')}" ${ok ? 'readonly' : ab ? '' : 'disabled'}>`;
+        return `<input id="dato-${id}" class="caja${ok ? ' hecha' : act ? ' activa' : ''}" type="text" inputmode="decimal" autocomplete="off" aria-label="${esc(Array.isArray(rot) ? rot[0] : T(rot))}" value="${esc(CU.txt[id] || '')}" ${ok ? 'readonly' : ab ? '' : 'disabled'}>`;
     };
     const auto = v => `<span class="auto">${v}</span>`;
     const tecHtml = () => (CU.tec ? `<p class="tecnico${CU.tec.tipo === 'revisa' ? ' revisa' : ''}" id="tecnico">${CU.tec.tipo === 'revisa' ? '<span class="sr-only">' + T('Revisa:') + ' </span>' : ''}${esc(CU.tec.msg)}</p>` : '');
@@ -355,11 +356,11 @@ function pintarCuaderno(mantenerFoco) {
     }
     // 3-4 · tabla
     if (paso >= 3) {
-        html += `<table class="t3 sn"><thead><tr><th scope="col"><i>i</i><br>(°)</th><th scope="col"><i>r</i><br>(°)</th><th scope="col"><i>i</i> / <i>r</i></th><th scope="col">sen <i>i</i> /<br>sen <i>r</i></th></tr></thead><tbody>`;
+        html += `<table class="t3 sn"><thead><tr><th scope="col"><i>i</i><br>(°)</th><th scope="col"><i>r</i><br>(°)</th><th scope="col"><i>i</i> / <i>r</i></th><th scope="col">${SEN()} <i>i</i> /<br>${SEN()} <i>r</i></th></tr></thead><tbody>`;
         html += `<tr><td>${auto('0')}</td><td>${auto('0')}</td><td>${auto('—')}</td><td>${auto('—')}</td></tr>`;
         FILAS_I.forEach(i => {
             const id = 'r' + i, ok = CU.ok[id], r = CU.val[id];
-            html += `<tr${abierto(id, paso) ? ' class="act"' : ''}><td>${auto(i)}</td><td>${caja(id, 'Ángulo de refracción con i = ' + i + '°')}</td><td>${auto(ok ? n2(i / r) : '')}</td><td>${auto(ok ? n2(sen(i) / sen(r)) : '')}</td></tr>`;
+            html += `<tr${abierto(id, paso) ? ' class="act"' : ''}><td>${auto(i)}</td><td>${caja(id, [T('Ángulo de refracción con i = {i}°', { i })])}</td><td>${auto(ok ? n2(i / r) : '')}</td><td>${auto(ok ? n2(sen(i) / sen(r)) : '')}</td></tr>`;
         });
         html += '</tbody></table>';
         if (bach && paso <= 4) html += `<p class="nota-tabla">${T('Escala del disco: 1°. Se estima el medio grado: ± 0,5°.')}</p>`;
@@ -392,7 +393,7 @@ function pintarCuaderno(mantenerFoco) {
     }
     // 9 · n con L
     if (paso >= 9) {
-        html += `<table class="t3 cal calc"><tbody><tr${abierto('n2', paso) ? ' class="act"' : ''}><th scope="row"><i>n</i> = 1 / sen <i>L</i><small>1 / sen ${n1(CU.val.L)}°</small></th><td>${caja('n2', 'Índice de refracción con el ángulo límite')}</td></tr></tbody></table>`;
+        html += `<table class="t3 cal calc"><tbody><tr${abierto('n2', paso) ? ' class="act"' : ''}><th scope="row"><i>n</i> = 1 / ${SEN()} <i>L</i><small>1 / ${SEN()} ${n1(CU.val.L)}°</small></th><td>${caja('n2', 'Índice de refracción con el ángulo límite')}</td></tr></tbody></table>`;
         if (paso === 9) html += tecHtml();
     }
     // 10 · reto
@@ -431,14 +432,14 @@ function pintarCuaderno(mantenerFoco) {
 function exportarCSV() {
     const sep = i18n.lang === 'en' ? ',' : ';', T = s => i18n.t(s);
     const filas = [[T('Pieza'), E.pieza.id === 'M' ? T('Metacrilato') : E.pieza.id, T('Curso'), E.curso === 'bach' ? T('Bachillerato') : 'ESO'], []];
-    filas.push(['i (°)', 'r (°)', 'i / r', 'sen i / sen r']);
+    filas.push(['i (°)', 'r (°)', 'i / r', T('sen i / sen r')]);
     cocientes().forEach(q => filas.push([q.i, n1(q.r), n2(q.ir), n3(q.ss)]));
     filas.push([]);
     if (CU.ok.refl) filas.push([T('Ángulo del reflejado') + ' (°)', String(CU.txt.refl)]);
     if (CU.rectaOk) filas.push([T('Pendiente'), n3(CU.val.k)]);
     if (CU.ok.n1) filas.push(['n (Snell)', String(CU.txt.n1)]);
     if (CU.ok.L) filas.push(['L (°)', String(CU.txt.L)]);
-    if (CU.ok.n2) filas.push(['n = 1 / sen L', String(CU.txt.n2)]);
+    if (CU.ok.n2) filas.push([T('n = 1 / sen L'), String(CU.txt.n2)]);
     if (CU.ok.nB) filas.push([T('Pieza B') + ': n', String(CU.txt.nB)]);
     const texto = '﻿' + filas.map(f => f.map(c => `"${String(c).replace(/"/g, '""')}"`).join(sep)).join('\r\n');
     const a = document.createElement('a');
