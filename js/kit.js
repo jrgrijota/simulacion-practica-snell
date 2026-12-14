@@ -629,7 +629,7 @@
     el('rect', { x: x0 + 19, y: y0 + 10, width: w - 38, height: 38, rx: 3, fill: '#0c1013' }, gg);
     el('rect', { x: x0 + 21.5, y: y0 + 12.5, width: w - 43, height: 33, rx: 2, fill: 'url(#kLCD)' }, gg);
     K.lcd(gg, x0 + w - 27, y0 + 18, o.t, 22);
-    txt(gg, x, y0 + 62, 'TIEMPO × 10', { 'font-size': 9.5, 'font-weight': 700, 'letter-spacing': 1.2, 'text-anchor': 'middle' });
+    txt(gg, x, y0 + 62, 'TIEMPO · 10', { 'font-size': 9.5, 'font-weight': 700, 'letter-spacing': 1.2, 'text-anchor': 'middle' });
     txt(gg, x, y0 + 73, 'min : s', { 'font-size': 8, 'text-anchor': 'middle', fill: '#55616b' });
     return gg;
   };

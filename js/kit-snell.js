@@ -280,7 +280,7 @@
     O.caja(gg, sw, { frente: '#1a1d20', tapa: o.encendido ? '#c22a1c' : '#5b1a14', lado: '#111' });
     var lt = P(92, 26, 90); el('circle', { cx: lt[0], cy: lt[1], r: 2.3, fill: o.encendido ? '#ff5038' : '#3d1612' }, gg);
     if (o.encendido) el('circle', { cx: lt[0], cy: lt[1], r: 6, fill: 'url(#sChispa)', opacity: .7 }, gg);
-    var tl = P(74, 12, 110); txt(gg, f(tl[0]), f(tl[1]), '2 × 1,5 V', { 'font-size': 8.5, 'font-weight': 600, fill: '#c9d0d6', 'text-anchor': 'middle' });
+    var tl = P(74, 12, 110); txt(gg, f(tl[0]), f(tl[1]), '2 · 1,5 V', { 'font-size': 8.5, 'font-weight': 600, fill: '#c9d0d6', 'text-anchor': 'middle' });
     return gg;
   };
 
