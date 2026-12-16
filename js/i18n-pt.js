@@ -249,5 +249,9 @@ window.I18N_PT = {
   "Vista ampliada sobre el rayo que entra.": "Vista ampliada sobre o raio que entra.",
   "Vista ampliada sobre el rayo que sale.": "Vista ampliada sobre o raio que sai.",
   "Vista ampliada sobre el rayo reflejado.": "Vista ampliada sobre o raio refletido.",
-  "Ángulo de refracción con i = {i}°": "Ângulo de refração com i = {i}°"
+  "Ángulo de refracción con i = {i}°": "Ângulo de refração com i = {i}°",
+  "Se borrará todo el cuaderno. Vuelve a pulsar para confirmarlo.": "Todo o caderno será apagado. Toque de novo para confirmar.",
+  "Girar el disco de medio en medio grado": "Girar o disco de meio em meio grau",
+  "Girar el disco medio grado a la izquierda": "Girar o disco meio grau para a esquerda",
+  "Girar el disco medio grado a la derecha": "Girar o disco meio grau para a direita"
 };

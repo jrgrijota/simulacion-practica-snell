@@ -248,5 +248,11 @@ window.I18N_EN = {
   "Vista ampliada sobre el rayo que entra.": "Magnified view of the incoming ray.",
   "Vista ampliada sobre el rayo que sale.": "Magnified view of the outgoing ray.",
   "Vista ampliada sobre el rayo reflejado.": "Magnified view of the reflected ray.",
-  "Ángulo de refracción con i = {i}°": "Angle of refraction with i = {i}°"
+  "Ángulo de refracción con i = {i}°": "Angle of refraction with i = {i}°",
+  "Se borrará todo el cuaderno. Vuelve a pulsar para confirmarlo.": "This will clear the whole notebook. Press again to confirm.",
+  "Girar el disco de medio en medio grado": "Turn the disc half a degree at a time",
+  "Girar el disco medio grado a la izquierda": "Turn the disc half a degree anticlockwise",
+  "Girar el disco medio grado a la derecha": "Turn the disc half a degree clockwise",
+  "↺ 0,5°": "↺ 0.5°",
+  "0,5° ↻": "0.5° ↻"
 };

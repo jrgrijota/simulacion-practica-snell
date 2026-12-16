@@ -488,3 +488,11 @@ body.movil .tactil-fila .bot { font-size: 14px; padding: 0 6px; }
 .clavado { display: inline-block; margin-bottom: 6px; padding: 3px 12px; border-radius: 14px; background: var(--bien-fondo); border: 1px solid var(--bien-borde); color: var(--bien); font-weight: 750; letter-spacing: .3px; }
 .bloque.hecho h3 { color: var(--suave); font-weight: 650; }
 .bloque.hecho .tecnico b { font-weight: 700; }
+
+/* Giro fino del disco en pantallas táctiles (el dedo no afina el medio grado) */
+.giro-fino { display: none; }
+body.apilado .giro-fino { display: flex; align-items: center; gap: 8px; }
+body.apilado .giro-fino .bot { flex: 1; min-height: 40px; font-size: 16px; }
+body.apilado .giro-fino span { min-width: 64px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+body.movil .giro-fino { margin-top: -2px; }
+.bot.confirma, .ico.confirma, .seg button.confirma { outline: 3px solid #c2410c; outline-offset: 1px; }

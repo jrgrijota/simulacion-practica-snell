@@ -73,6 +73,22 @@ function elegirPieza(id) {
     reiniciar();
 }
 
+// Borrar el cuaderno pide un segundo toque (y recargar, el aviso del navegador)
+const hayTrabajo = () => guiada() && !!(CU.tocado.colocada || Object.keys(CU.ok).some(k => CU.ok[k]) || Object.keys(CU.respOk).length);
+let armado = null;
+function conConfirmacion(boton, accion) {
+    if (!hayTrabajo() || (armado && armado.boton === boton && ahora - armado.t < 5000)) {
+        if (armado) armado.boton.classList.remove('confirma');
+        armado = null; accion(); return;
+    }
+    if (armado) armado.boton.classList.remove('confirma');
+    armado = { boton, t: ahora };
+    boton.classList.add('confirma');
+    aviso(i18n.t('Se borrará todo el cuaderno. Vuelve a pulsar para confirmarlo.'));
+    setTimeout(() => { if (armado && armado.boton === boton && ahora - armado.t >= 4900) { boton.classList.remove('confirma'); armado = null; } }, 5100);
+}
+window.addEventListener('beforeunload', e => { if (hayTrabajo()) { e.preventDefault(); e.returnValue = ''; } });
+
 // ── Avisos ─────────────────────────────────────────────────
 function aviso(texto, tipo) { E.aviso = { txt: texto, t: ahora, tipo: tipo || 'aviso' }; anunciar(texto); }
 let ultimoAnuncio = '';
@@ -169,7 +185,7 @@ function tic(t) {
         const est = [E.th, E.vuelta, E.enDisco, E.laser, E.luz, pasoAnterior === 8 ? 8 : 0, E.pieza.id].join('|');
         if (cambia('laser', E.laser)) renderLaser();
         if (cambia('taco', [E.enDisco, E.cogida ? E.cogida.id : '', E.pieza.id].join('|'))) renderTaco();
-        if (cambia('disco', est)) renderDisco();
+        if (cambia('disco', est)) { renderDisco(); document.getElementById('giro-lectura').textContent = i18n.num(Math.abs(E.th), 1) + '°'; }
         if (cambia('lupa', est + '|' + E.ondas + '|' + E.lupa.fi.toFixed(2))) renderLupa();
         if (cambia('arrastre', E.cogida ? E.cogida.x.toFixed(0) + ',' + E.cogida.y.toFixed(0) : '')) renderArrastre();
         if (cambia('pulso', objetoDelPaso())) renderPulso(posPulso(objetoDelPaso()));
@@ -339,11 +355,18 @@ function prepararControles() {
         rellenarPiezas(); reiniciar();
     };
     document.getElementById('nivel-guiada').addEventListener('click', () => cambiarNivel('guiada'));
-    document.getElementById('nivel-libre').addEventListener('click', () => cambiarNivel('libre'));
+    const bLibre = document.getElementById('nivel-libre');
+    bLibre.addEventListener('click', () => { if (E.nivel !== 'libre') conConfirmacion(bLibre, () => cambiarNivel('libre')); });
     const cambiarCurso = c => { if (E.curso === c) return; setCurso(c); if (!CU.ok.n1) { CU.rectaOk = false; } actualizarInterfaz(); };
     document.getElementById('curso-eso').addEventListener('click', () => cambiarCurso('eso'));
     document.getElementById('curso-bach').addEventListener('click', () => cambiarCurso('bach'));
-    document.getElementById('btn-reiniciar').addEventListener('click', reiniciar);
+    const bRe = document.getElementById('btn-reiniciar');
+    bRe.addEventListener('click', () => conConfirmacion(bRe, reiniciar));
+    document.querySelectorAll('[data-girar]').forEach(b => b.addEventListener('click', () => {
+        girarA(E.th + (+b.dataset.girar) * .5); CU.tocado.giro = true;
+        anunciar(i18n.t('Disco a {a}°', { a: i18n.num(Math.abs(E.th), 1) }));
+        if (guiada()) actualizarInterfaz();
+    }));
     document.querySelectorAll('button[data-parte]').forEach(b => b.addEventListener('click', () => { E.panX = b.dataset.parte === 'der' ? 206 : 0; ajustar(); actualizarMandos(); }));
     document.querySelectorAll('[data-mando]').forEach(b => b.addEventListener('click', () => {
         const m = b.dataset.mando;
