@@ -248,5 +248,9 @@ window.I18N_EU = {
   "Vista ampliada sobre el rayo que entra.": "Irudi handitua sartzen den izpiaren gainean.",
   "Vista ampliada sobre el rayo que sale.": "Irudi handitua ateratzen den izpiaren gainean.",
   "Vista ampliada sobre el rayo reflejado.": "Irudi handitua izpi islatuaren gainean.",
-  "Ángulo de refracción con i = {i}°": "Errefrakzio-angelua i = {i}° denean"
+  "Ángulo de refracción con i = {i}°": "Errefrakzio-angelua i = {i}° denean",
+  "Se borrará todo el cuaderno. Vuelve a pulsar para confirmarlo.": "Koaderno osoa ezabatuko da. Sakatu berriro baieztatzeko.",
+  "Girar el disco de medio en medio grado": "Diskoa gradu erdiz gradu erdi biratu",
+  "Girar el disco medio grado a la izquierda": "Diskoa gradu erdi biratu ezkerrera",
+  "Girar el disco medio grado a la derecha": "Diskoa gradu erdi biratu eskuinera"
 };

@@ -67,7 +67,11 @@ function renderGuion() {
 
 // ── Leer lo que escribe el alumno ──────────────────────────
 function leerNumero(texto) {
-    const m = /^(-?\d+(?:[.,]\d+)?)°?$/.exec(String(texto || '').trim().replace('−', '-').replace(/\s+/g, ''));
+    // admite lo que escriben de verdad: «19,5º», «19'5», «r = 19,5», «19,5 grados»
+    const limpio = String(texto || '').trim().toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '')
+        .replace(/^[a-z]{1,2}\d?=/, '').replace(/(\d)'(\d)/, '$1,$2').replace(/[º˚]/g, '°')
+        .replace(/°?(grados?|graus?|gradu(ak)?|degrees?|deg|gr)\.?$/, '°');
+    const m = /^(-?\d+(?:[.,]\d+)?)°?$/.exec(limpio);
     if (!m) return null;
     const num = m[1].replace(',', '.');
     return { x: parseFloat(num), dec: num.includes('.') ? num.split('.')[1].length : 0 };
