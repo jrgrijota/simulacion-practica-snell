@@ -6,6 +6,8 @@ window.I18N_PT = {
   "Práctica": "Prática",
   "Guiada": "Guiado",
   "Libre": "Livre",
+  "ESO": "Ensino Fundamental",
+  "Bach.": "E. Médio",
   "Bachillerato": "Ensino Médio",
   "Pieza": "Peça",
   "Tema visual": "Tema visual",
