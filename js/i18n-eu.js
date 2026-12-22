@@ -5,6 +5,8 @@ window.I18N_EU = {
   "Práctica": "Praktika",
   "Guiada": "Gidatua",
   "Libre": "Librea",
+  "ESO": "DBH",
+  "Bach.": "Batx.",
   "Bachillerato": "Batxilergoa",
   "Pieza": "Pieza",
   "Tema visual": "Itxura",
