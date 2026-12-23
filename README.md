@@ -7,7 +7,7 @@ encuentra el ángulo límite y calcula el índice de refracción por dos caminos
 
 Forma parte de la gama **Prácticas de laboratorio** de [simulaciencia.es](https://simulaciencia.es). Está en español,
 inglés (`?lang=en`), catalán (`?lang=ca`), euskera (`?lang=eu`) y gallego (`?lang=gl`): los textos están en
-`js/i18n-{en,ca,eu,gl}.js`, con el texto español como clave (ver `js/i18n.js`).
+`js/i18n-{en,ca,eu,gl}.js`, con el texto español como clave (el motor `i18n.js` está en el almacén común).
 
 ## Lo que deja ver y en la pizarra no se ve
 
@@ -50,3 +50,14 @@ Parámetros: `nivel=guiada|libre`, `curso=eso|bach`, `pieza=M|1…20`, `fijo=1` 
 ## Licencia
 
 Código bajo la licencia de `LICENSE`; contenidos según `LICENSE-CONTENT.md`.
+
+## Piezas comunes (almacén)
+
+Estas piezas no tienen copia en este repo: se cargan del almacén común [simulacion-comun](https://github.com/jrgrijota/simulacion-comun), así un arreglo se hace una sola vez para todas las prácticas.
+
+- `laboratorio/laboratorio.css`: hoja común de las prácticas. Después va `css/practica.css` (los añadidos de esta práctica) y, la última, `laboratorio/laboratorio-horizontal.css` (móvil girado).
+- `laboratorio/kit.js`: material común dibujado en SVG (degradados, lupa, manómetros, jeringa, llaves, placa, termómetro, gráfica…), cuando la práctica lo usa.
+- `laboratorio/material/*.js`: piezas de la biblioteca de material de laboratorio, cuando la práctica las usa.
+- `i18n.js` (motor de idiomas) y `estadisticas.js`.
+
+Todas en `https://simulaciencia.es/simulacion-comun/v1/`.
